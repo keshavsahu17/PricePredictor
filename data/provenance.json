@@ -1,0 +1,14 @@
+{
+  "title": "Vehicle dataset",
+  "creators": "Nehal Birla and collaborators",
+  "source_url": "https://www.kaggle.com/datasets/nehalbirla/vehicle-dataset-from-cardekho",
+  "download_url": "https://www.kaggle.com/api/v1/datasets/download/nehalbirla/vehicle-dataset-from-cardekho",
+  "downloaded_on": "2026-11-30",
+  "original_member": "CAR DETAILS FROM CAR DEKHO.csv",
+  "local_filename": "cardekho.csv",
+  "bytes": 354635,
+  "sha256": "454fe4ea4f6d2af973493287abf0631006a32bd4f462103e4dfcffa75d721edf",
+  "license_label_on_kaggle": "Database: Open Database, Contents: Database Contents",
+  "database_license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "contents_license_url": "https://opendatacommons.org/licenses/dbcl/1-0/"
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163c35">
+  <meta name="description" content="An educational used-car price predictor with linear regression written from scratch.">
+  <title>Auto Estimate · Linear regression from scratch</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="Auto Estimate home"><span class="brand-mark" aria-hidden="true">a<span>e</span></span><span>auto<span class="wordmark-light">estimate</span></span></a>
+    <div class="header-note"><span class="status-dot" aria-hidden="true"></span> Local learning app <span class="header-divider">/</span> Project 09</div>
+  </header>
+
+  <main id="main">
+    <section class="intro">
+      <p class="eyebrow">LINEAR REGRESSION FROM SCRATCH</p>
+      <div class="intro-row"><h1>A price estimate.<br><span>Every factor explained.</span></h1><p class="intro-copy">Explore how a car’s age, distance travelled, and other features relate to its price. Two training methods. One transparent model.</p></div>
+      <p class="snapshot-note" id="snapshot-note">Loading the dataset details…</p>
+    </section>
+
+    <div class="tab-list" role="tablist" aria-label="Project sections">
+      <button id="tab-estimate" role="tab" aria-selected="true" aria-controls="panel-estimate" tabindex="0" data-panel="estimate">Price estimator</button>
+      <button id="tab-report" role="tab" aria-selected="false" aria-controls="panel-report" tabindex="-1" data-panel="report">Model report</button>
+      <button id="tab-maths" role="tab" aria-selected="false" aria-controls="panel-maths" tabindex="-1" data-panel="maths">How it works</button>
+    </div>
+
+    <section id="panel-estimate" role="tabpanel" aria-labelledby="tab-estimate">
+      <div class="estimator-grid">
+        <section class="form-panel" aria-labelledby="details-heading">
+          <div class="section-heading"><div><p class="section-number">01 / VEHICLE DETAILS</p><h2 id="details-heading">Tell us about the car</h2></div><button id="reset-button" class="text-button" type="button">Reset</button></div>
+          <form id="prediction-form">
+            <div class="field-grid" id="vehicle-fields"><p class="muted">Loading model inputs…</p></div>
+            <fieldset class="method-fieldset"><legend>Training method</legend><div class="method-switch" id="method-options"></div><p class="field-hint">Both solve the same least-squares problem.</p></fieldset>
+            <button id="predict-button" class="primary-button" type="submit" disabled><span>Calculate estimate</span><span aria-hidden="true">↗</span></button>
+            <p class="form-caption">Calculated on this computer. No vehicle details are sent to an external service.</p>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <div class="result-column">
+          <section class="estimate-panel" aria-labelledby="estimate-heading" aria-live="polite" aria-atomic="true">
+            <div class="estimate-topline"><p class="section-number">02 / MODEL ESTIMATE</p><span id="estimate-method" class="method-label">Ready to calculate</span></div>
+            <h2 id="estimate-heading" class="estimate-label">Estimated selling price</h2>
+            <p id="price-value" class="price-value">—</p>
+            <p id="price-full" class="price-full">Enter the vehicle details to see an estimate.</p>
+            <div class="estimate-bottom"><span id="estimate-status">Historical dataset demonstration</span><span id="estimate-reference"></span></div>
+          </section>
+
+          <div id="prediction-warning" class="warning-text" role="status" hidden></div>
+          <section class="breakdown-panel" aria-labelledby="breakdown-heading">
+            <div class="section-heading"><div><p class="section-number">03 / PRICE BREAKDOWN</p><h2 id="breakdown-heading">What adds up to this price</h2></div></div>
+            <p class="section-description">The intercept plus each feature’s contribution gives the raw model estimate. These are model associations, not causal effects.</p>
+            <div id="contribution-list" class="contribution-list"><p class="muted">Your feature contributions will appear here.</p></div>
+            <p class="breakdown-footnote">A coefficient describes a change while holding the other model inputs fixed. Category effects compare with the stated reference category. Contributions are rounded for display; the total uses full precision.</p>
+          </section>
+        </div>
+      </div>
+      <section class="trust-strip" aria-label="What this project demonstrates"><div><span>From scratch</span><p>NumPy implementation of both training methods</p></div><div><span>Checked on unseen data</span><p>One reproducible split and a mean-price baseline</p></div><div><span>Limits made visible</span><p>Historical data, residual checks, and range warnings</p></div></section>
+    </section>
+
+    <section id="panel-report" role="tabpanel" aria-labelledby="tab-report" hidden>
+      <div class="report-intro"><p class="section-number">MODEL EVALUATION</p><h2>Accuracy has context</h2><p>All methods use the same prepared features and the same held-out test rows. Lower error is better. R² measures improvement over predicting the test-set mean.</p></div>
+      <p id="report-error" class="form-error" role="alert" hidden></p>
+      <div id="report-summary" class="report-summary"></div>
+      <section class="report-section"><h3>Method comparison on the test set</h3><div class="table-scroll"><table class="data-table"><caption class="sr-only">Prediction metrics for each training method and the baseline</caption><thead><tr><th scope="col">Method</th><th scope="col">MSE (lakh²)</th><th scope="col">RMSE (lakh)</th><th scope="col">MAE (lakh)</th><th scope="col">R²</th></tr></thead><tbody id="metrics-body"></tbody></table></div><p class="table-note">1 lakh = ₹1,00,000. MSE is in squared price units. RMSE and MAE are in the original price units.</p></section>
+      <section class="report-section"><h3>What the residuals tell us</h3><p id="residual-summary" class="report-prose"></p><div id="figure-grid" class="figure-grid"></div></section>
+      <section class="report-section"><h3>Learned coefficients</h3><p class="report-prose">The values below use original input units and come from the Normal Equation model. Category coefficients are relative to a reference category. Rare categories and omitted details can make individual coefficients unstable.</p><div class="table-scroll"><table class="data-table coefficient-table"><thead><tr><th scope="col">Feature</th><th scope="col">Coefficient (INR)</th><th scope="col">Meaning</th></tr></thead><tbody id="coefficients-body"></tbody></table></div></section>
+      <details class="details-panel"><summary>View the saved evaluation data</summary><pre id="metrics-json"></pre></details>
+    </section>
+
+    <section id="panel-maths" role="tabpanel" aria-labelledby="tab-maths" hidden>
+      <div class="report-intro"><p class="section-number">THE MATHS BEHIND THE APP</p><h2>A straight line, extended to many features</h2><p>Linear regression learns one intercept and one weight for each feature. The price is a weighted sum. “Linear” describes how the weights enter the equation.</p></div>
+      <div class="maths-grid">
+        <article class="maths-section"><span class="maths-step">01</span><h3>Represent the vehicle</h3><p>Convert year to age using the fixed reference year. Encode each category with zero-or-one indicators and omit one reference category from each group. Fit missing-value replacements and scaling using training rows only.</p><p class="formula">z<sub>j</sub> = (x<sub>j</sub> − μ<sub>j</sub>) / s<sub>j</sub></p><p class="formula-description">The design matrix X has one row per vehicle and starts with a column of ones for the intercept.</p></article>
+        <article class="maths-section"><span class="maths-step">02</span><h3>Predict a price</h3><p>Multiply each prepared feature by its learned weight, then add the intercept. In the price breakdown, weights are converted back to original input units.</p><p class="formula">ŷ = θ<sub>0</sub> + θ<sub>1</sub>z<sub>1</sub> + ⋯ + θ<sub>p</sub>z<sub>p</sub></p><p class="formula-description">A residual is e = y − ŷ. Positive residuals mean the model underestimated the observed price.</p></article>
+        <article class="maths-section"><span class="maths-step">03</span><h3>Minimise squared error</h3><p>Training seeks weights that make prediction errors small. Squaring gives large mistakes extra influence. The factor ½ simplifies the derivative without changing the optimum.</p><p class="formula">J(θ) = 1/(2m) Σ<sub>i</sub> (x<sub>i</sub><sup>T</sup>θ − y<sub>i</sub>)²</p><p class="formula-description">Reported MSE is 2J. It is computed separately on training and test rows.</p></article>
+        <article class="maths-section"><span class="maths-step">04</span><h3>Solve it two ways</h3><p><strong>Normal Equation:</strong> calculate the least-squares solution using matrix operations and a pseudoinverse.</p><p class="formula">θ = (X<sup>T</sup>X)<sup>+</sup>X<sup>T</sup>y</p><p><strong>Gradient descent:</strong> repeatedly step in the direction that reduces the loss.</p><p class="formula">θ ← θ − α/m · X<sup>T</sup>(Xθ − y)</p><p class="formula-description">α is the learning rate. Standardisation helps the updates converge.</p></article>
+        <article class="maths-section"><span class="maths-step">05</span><h3>Measure generalisation</h3><p>Reserve test rows before fitting preprocessing or weights. Compare predictions with their observed prices and with a simple training-mean baseline.</p><p class="formula">R² = 1 − Σ(y − ŷ)² / Σ(y − ȳ<sub>test</sub>)²</p><p class="formula-description">R² can be negative. A high training score alone does not establish good predictions on new vehicles.</p></article>
+        <article class="maths-section"><span class="maths-step">06</span><h3>Connect probability and error</h3><p>If independent errors follow a Normal distribution with mean zero and constant variance, maximising the data likelihood gives the same weights as minimising squared error.</p><p class="formula">y | x ∼ Normal(x<sup>T</sup>θ, σ²)</p><p class="formula-description">Normal errors are an assumption for this interpretation, not a requirement for calculating a least-squares fit. Q–Q plots and residual checks can reveal departures.</p></article>
+      </div>
+      <section class="limitations-section"><h3>What this model cannot know</h3><p>These six inputs omit brand, variant, service history, accident damage, location, and current market conditions. Listings are observational data, so coefficients describe associations. A random split estimates performance within this dataset and cannot validate prices in a different year or market.</p><p>Negative prices, large residuals, sparse categories, or inputs outside the observed training range signal an unreliable estimate. The app keeps these limits visible.</p></section>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-row"><p>Auto Estimate <span>·</span> Project 09</p><p>Built to understand the model, as well as the number.</p></div><p class="data-attribution">Contains information from <a href="https://www.kaggle.com/datasets/nehalbirla/vehicle-dataset-from-cardekho" target="_blank" rel="noopener noreferrer">Vehicle dataset by Nehal Birla and collaborators</a>, available under <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>.</p></footer>
+</body>
+</html>

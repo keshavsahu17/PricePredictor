@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "title": "Used Car Price Predictor",
+    "reference_year": 2020,
+    "currency": "INR",
+    "unit": "lakh INR",
+    "fields": [
+      {
+        "name": "year",
+        "label": "Manufacture year",
+        "type": "integer",
+        "min": 1900,
+        "max": 2020,
+        "default": 2015
+      },
+      {
+        "name": "km_driven",
+        "label": "Distance driven (km)",
+        "type": "number",
+        "min": 0,
+        "max": 2000000,
+        "default": 50000
+      },
+      {
+        "name": "fuel",
+        "label": "Fuel type",
+        "type": "select",
+        "options": [
+          "Petrol",
+          "Diesel",
+          "CNG",
+          "LPG"
+        ],
+        "default": "Petrol"
+      },
+      {
+        "name": "seller_type",
+        "label": "Seller type",
+        "type": "select",
+        "options": [
+          "Individual",
+          "Dealer",
+          "Trustmark Dealer"
+        ],
+        "default": "Individual"
+      },
+      {
+        "name": "transmission",
+        "label": "Transmission",
+        "type": "select",
+        "options": [
+          "Manual",
+          "Automatic"
+        ],
+        "default": "Manual"
+      },
+      {
+        "name": "owner",
+        "label": "Ownership history",
+        "type": "select",
+        "options": [
+          "First Owner",
+          "Second Owner",
+          "Third Owner",
+          "Fourth & Above Owner",
+          "Test Drive Car"
+        ],
+        "default": "First Owner"
+      }
+    ],
+    "methods": [
+      {
+        "id": "normal_equation",
+        "label": "Normal equation"
+      },
+      {
+        "id": "gradient_descent",
+        "label": "Gradient descent"
+      }
+    ],
+    "baselines": {
+      "fuel": "Petrol",
+      "seller_type": "Individual",
+      "transmission": "Manual",
+      "owner": "First Owner"
+    },
+    "training_ranges": {
+      "year": [
+        1992.0,
+        2020.0
+      ],
+      "km_driven": [
+        1.0,
+        400000.0
+      ]
+    },
+    "category_training_counts": {
+      "fuel": {
+        "Petrol": 1369,
+        "Diesel": 1441,
+        "CNG": 32,
+        "LPG": 18
+      },
+      "seller_type": {
+        "Individual": 2273,
+        "Dealer": 562,
+        "Trustmark Dealer": 25
+      },
+      "transmission": {
+        "Manual": 2608,
+        "Automatic": 252
+      },
+      "owner": {
+        "First Owner": 1777,
+        "Second Owner": 787,
+        "Third Owner": 224,
+        "Fourth & Above Owner": 59,
+        "Test Drive Car": 13
+      }
+    },
+    "dataset": {
+      "raw_rows": 4340,
+      "duplicates_removed": 763,
+      "invalid_rows_removed": 0,
+      "unsupported_rows_removed": 1,
+      "clean_rows": 3576,
+      "excluded_categories": {
+        "fuel": [
+          "Electric"
+        ],
+        "seller_type": [],
+        "transmission": [],
+        "owner": []
+      },
+      "missing_predictor_cells_after_cleaning": 0,
+      "reference_year": 2020,
+      "train_rows": 2860,
+      "test_rows": 716,
+      "features": [
+        "year",
+        "km_driven",
+        "fuel",
+        "seller_type",
+        "transmission",
+        "owner"
+      ],
+      "design_columns": 13,
+      "seed": 42,
+      "test_fraction": 0.2,
+      "rank": 13,
+      "condition_number": 2.274975921929554,
+      "source_file": "cardekho.csv",
+      "source_sha256": "454fe4ea4f6d2af973493287abf0631006a32bd4f462103e4dfcffa75d721edf",
+      "source_url": "https://www.kaggle.com/datasets/nehalbirla/vehicle-dataset-from-cardekho"
+    },
+    "historical_warning": "Historical educational estimate using a fixed 2020 reference year. This is not a current market valuation.",
+    "limitations": [
+      "This is a historical educational dataset, not a current market-price model. The CSV has no observation dates; 2020 is a fixed reference assumption based on its latest model year.",
+      "Brand, model variant, engine size, vehicle condition, accident history and location are omitted; coefficients can reflect these missing variables and are not causal effects.",
+      "One random 80/20 split measures performance for similar historical listings. It is not a guarantee for another region, year or dataset.",
+      "Exact source duplicates are removed, but unobserved repeated listings and other sampling biases may remain.",
+      "Rare categories have weak support. The sole Electric listing is excluded, so electric vehicles are unsupported.",
+      "Unconstrained linear regression can output negative prices. Raw predictions and metrics are never clipped.",
+      "No calibrated prediction intervals are provided because the basic constant-variance Normal-error assumptions do not fit the observed residuals well."
+    ]
+  },
+  "preprocessor": {
+    "reference_year": 2020,
+    "numeric_medians": {
+      "year": 2014.0,
+      "km_driven": 60000.0
+    },
+    "categorical_modes": {
+      "fuel": "Diesel",
+      "seller_type": "Individual",
+      "transmission": "Manual",
+      "owner": "First Owner"
+    },
+    "feature_names": [
+      "age_years",
+      "distance_10k_km",
+      "fuel=Diesel",
+      "fuel=CNG",
+      "fuel=LPG",
+      "seller_type=Dealer",
+      "seller_type=Trustmark Dealer",
+      "transmission=Automatic",
+      "owner=Second Owner",
+      "owner=Third Owner",
+      "owner=Fourth & Above Owner",
+      "owner=Test Drive Car"
+    ],
+    "means": [
+      7.013286713286713,
+      6.88293699300699,
+      0.5038461538461538,
+      0.011188811188811189,
+      0.006293706293706294,
+      0.1965034965034965,
+      0.008741258741258742,
+      0.08811188811188811,
+      0.27517482517482517,
+      0.07832167832167833,
+      0.02062937062937063,
+      0.004545454545454545
+    ],
+    "scales": [
+      4.233957591878232,
+      4.552276326558484,
+      0.4999852068817721,
+      0.1051837520389543,
+      0.07908283982505207,
+      0.397353586073414,
+      0.09308517141240961,
+      0.2834575511169913,
+      0.44660232955597784,
+      0.2686771166782818,
+      0.14214007069368637,
+      0.06726658448613161
+    ],
+    "constant_features": [],
+    "baselines": {
+      "fuel": "Petrol",
+      "seller_type": "Individual",
+      "transmission": "Manual",
+      "owner": "First Owner"
+    },
+    "fit_row_count": 2860
+  },
+  "models": {
+    "normal_equation": {
+      "standardized_coefficients_lakh": [
+        4.725274115384614,
+        -1.3531497127350816,
+        -0.5111154230847108,
+        1.3783446088641345,
+        0.006086611185806374,
+        0.02818283982600436,
+        0.11320060367103181,
+        0.18712600450605285,
+        2.2098500263857894,
+        -0.2085750981432695,
+        -0.15811383229688813,
+        -0.03091634632171505,
+        0.14452354810251983
+      ],
+      "original_coefficients_lakh": [
+        5.756446400788263,
+        -0.3195945361688918,
+        -0.11227688883972328,
+        2.7567707802004264,
+        0.057866458153653114,
+        0.3563711152552279,
+        0.28488632703598443,
+        2.0102665297461786,
+        7.796052769374696,
+        -0.4670264446462686,
+        -0.5884901336283734,
+        -0.21750619773040752,
+        2.1485191972593216
+      ]
+    },
+    "gradient_descent": {
+      "standardized_coefficients_lakh": [
+        4.725274115384615,
+        -1.353149715254136,
+        -0.5111154211586311,
+        1.3783446073494376,
+        0.006086610845551961,
+        0.02818283971930257,
+        0.11320060419274595,
+        0.1871260045464515,
+        2.2098500262822554,
+        -0.20857509710164707,
+        -0.1581138314469188,
+        -0.03091634569268926,
+        0.1445235479584652
+      ],
+      "original_coefficients_lakh": [
+        5.756446402419069,
+        -0.3195945367638563,
+        -0.11227688841662073,
+        2.756770777170943,
+        0.057866454918795954,
+        0.3563711139059872,
+        0.2848863283489565,
+        2.010266530180175,
+        7.796052769009442,
+        -0.46702644231394214,
+        -0.5884901304648388,
+        -0.21750619330501372,
+        2.1485191951177733
+      ]
+    },
+    "sklearn": {
+      "standardized_coefficients_lakh": [
+        4.7252741153846145,
+        -1.3531497127350836,
+        -0.5111154230847101,
+        1.3783446088641347,
+        0.0060866111858064505,
+        0.02818283982600501,
+        0.11320060367103102,
+        0.18712600450605243,
+        2.209850026385793,
+        -0.20857509814326708,
+        -0.15811383229688697,
+        -0.030916346321713188,
+        0.14452354810252074
+      ],
+      "original_coefficients_lakh": [
+        5.756446400788264,
+        -0.3195945361688923,
+        -0.11227688883972314,
+        2.756770780200427,
+        0.057866458153653835,
+        0.3563711152552361,
+        0.28488632703598243,
+        2.010266529746174,
+        7.796052769374709,
+        -0.4670264446462632,
+        -0.5884901336283691,
+        -0.21750619773039442,
+        2.1485191972593354
+      ]
+    }
+  }
+}
